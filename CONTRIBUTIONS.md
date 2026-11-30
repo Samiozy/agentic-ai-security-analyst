@@ -16,7 +16,8 @@ and experiments still requiring individual execution and review.
 Docker Engine was installed on Colin's machine, and the container was verified
 healthy with only `127.0.0.1:2121` published. The test suite passed **64 tests**
 after the Docker changes. These checks establish implementation and container
-readiness; they are not completed human-approved scan or real-model experiments.
+readiness. A subsequent human-approved live scan is recorded below; real-model
+experiments remain pending.
 The installation itself is a local machine change, not a repository artifact.
 
 ## Planned ownership and remaining work
@@ -35,8 +36,13 @@ entries with verified work and commit links.
 
 ## Current evidence limits
 
-- The interactive service collection was started but is paused at its first
-  typed-approval prompt. No findings from that collection are claimed here.
+- Colin supplied three separate typed approvals for the live Docker lab scan on
+  2026-11-30. All three scanners completed: TCP port 2121 accepted connections,
+  anonymous FTP login succeeded, and the synthetic lab greeting was recorded.
+  Local evidence: `results/runs/20261130T212402209613Z-6fd7b92f/live_findings.json`
+  and its manifest. These files remain Git-ignored and are not included in this
+  commit. Anonymous login is intentional in this lab; the scanner severity is
+  a default classification, not a verified vulnerability assessment.
 - Model endpoints and credentials were not configured during implementation;
   no actual hosted/API comparison is claimed.
 - Controlled local fixtures and mocked model responses in tests are not final
