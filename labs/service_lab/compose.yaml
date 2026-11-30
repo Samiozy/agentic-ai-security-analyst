@@ -1,0 +1,21 @@
+services:
+  ftp-lab:
+    build: .
+    ports:
+      - "127.0.0.1:2121:2121"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: 0.5
+    restart: "no"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; s=socket.create_connection(('127.0.0.1',2121),2); assert s.recv(512).startswith(b'220'); s.close()"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
