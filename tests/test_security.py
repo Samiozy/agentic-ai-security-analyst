@@ -76,6 +76,18 @@ def test_web_scanners_local_with_temporary_allowlist(monkeypatch,tmp_path):
         server.shutdown();server.server_close();thread.join(timeout=2)
 
 
+def test_ftp_timeout_returns_finding(monkeypatch):
+    from scanners.service.ftp_checker import check_anonymous_ftp
+    class FakeFTP:
+        def __enter__(self): return self
+        def __exit__(self,*args): return False
+        def connect(self,host,port,timeout=4):
+            raise TimeoutError('timed out')
+    monkeypatch.setattr('scanners.service.ftp_checker.ftplib.FTP',FakeFTP)
+    findings=check_anonymous_ftp('192.168.56.101',21)
+    assert findings[0]['category']=='ftp_unavailable'
+    assert 'timed out' in findings[0]['evidence']
+
 def test_one_time_tool_approval():
     from guardrails.tool_authorization import mint_approval, consume_approval
     args={'url':'http://127.0.0.1:3000'}
