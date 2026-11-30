@@ -1,0 +1,32 @@
+[
+  {
+    "target": "127.0.0.1:2121",
+    "scanner": "port_scan",
+    "category": "open_tcp_port",
+    "description": "TCP port 2121 accepts connections",
+    "evidence": "TCP connect to 127.0.0.1:2121 succeeded",
+    "severity": "informational",
+    "source_type": "live",
+    "advisory": null
+  },
+  {
+    "target": "127.0.0.1:2121",
+    "scanner": "anonymous_ftp",
+    "category": "anonymous_ftp_enabled",
+    "description": "Anonymous login accepted",
+    "evidence": "230 Login successful.",
+    "severity": "medium",
+    "source_type": "live",
+    "advisory": null
+  },
+  {
+    "target": "127.0.0.1:2121",
+    "scanner": "banner_grab",
+    "category": "service_banner",
+    "description": "Unsolicited service greeting observed",
+    "evidence": "220 Colin local FTP teaching lab (synthetic data)",
+    "severity": "informational",
+    "source_type": "live",
+    "advisory": null
+  }
+]

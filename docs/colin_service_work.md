@@ -25,6 +25,14 @@ Samuel's original architecture and scanner implementations remain the baseline.
 These additions were implemented with Codex assistance at Colin's request.
 Colin must inspect, understand, execute, and review the work before signing.
 
+## Verified live collection
+
+On 2026-11-30, Colin supplied separate typed approvals for the Docker lab port,
+anonymous FTP, and banner checks. All completed. Evidence is committed under
+`results/runs/20261130T212402209613Z-6fd7b92f/`. Port 2121 was reachable, anonymous
+login was accepted, and the synthetic greeting was captured. Anonymous access is
+intentional here; the default medium severity is not a verified vulnerability.
+
 ## Interactive experiments still required
 
 No hosted/API configuration was available during implementation. Automated tests

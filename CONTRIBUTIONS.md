@@ -24,7 +24,7 @@ The installation itself is a local machine change, not a repository artifact.
 
 | Contributor | Lead area | Remaining deliverables |
 |---|---|---|
-| Colin | Service security and agent reporting | Personally review and explain the implementation; approve and collect service scans; run Chain, RAG, and Agent with hosted/API models; verify findings and citations; record coverage and model results; contribute service/toolkit report sections and video demonstration. |
+| Colin | Service security and agent reporting | Personally review and explain the implementation; collect any additional comparison scans; run Chain, RAG, and Agent with hosted/API models; verify findings and citations; record coverage and model results; contribute service/toolkit report sections and video demonstration. |
 | Rojan | Web security and evaluation | Proposed ownership: web scanner improvements and lab evidence, web KB additions, before/after coverage, stage/model comparisons, and notebook integration. Add actual commits and results when completed. |
 | Samuel | Foundation and wider scope | The foundation is already credited above. TLS certificate inspection, protocol checks, and trust/chain validation were proposed as an additional area; record the final agreed implementation and evidence rather than treating this proposal as completed work. |
 | All three | Report, video, review, and submission | Integrate evidence, review each other's side, write the report, present in the video, and complete the final contribution record. |
@@ -39,9 +39,9 @@ entries with verified work and commit links.
 - Colin supplied three separate typed approvals for the live Docker lab scan on
   2026-11-30. All three scanners completed: TCP port 2121 accepted connections,
   anonymous FTP login succeeded, and the synthetic lab greeting was recorded.
-  Local evidence: `results/runs/20261130T212402209613Z-6fd7b92f/live_findings.json`
-  and its manifest. These files remain Git-ignored and are not included in this
-  commit. Anonymous login is intentional in this lab; the scanner severity is
+  Committed evidence: `results/runs/20261130T212402209613Z-6fd7b92f/live_findings.json`
+  and its manifest. These synthetic localhost artifacts were reviewed and
+  explicitly added to Git; model-claim verification remains pending. Anonymous login is intentional in this lab; the scanner severity is
   a default classification, not a verified vulnerability assessment.
 - Model endpoints and credentials were not configured during implementation;
   no actual hosted/API comparison is claimed.
