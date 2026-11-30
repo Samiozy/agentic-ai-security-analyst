@@ -43,4 +43,35 @@ async def run_agent_step(model,objective,*,input_fn=input):
     from guardrails.tool_authorization import mint_approval
     approval_token=mint_approval(proposal['tool'],proposal['args'])
     result=await call_tool(proposal['tool'],proposal['args'],approval_token)
-    return {'status':'executed','proposal':proposal,'tool_result':result}
+    outcome = {'status':'executed','proposal':proposal,'tool_result':result}
+    # Analysis never grants another tool action. Preserve evidence on model failure.
+    try:
+        findings = extract_findings(result)
+        if not findings:
+            outcome['report_status'] = 'no_findings'
+        else:
+            from agent.retrieval import run_retrieval
+            outcome['analysis'] = run_retrieval(model, findings)
+            outcome['report_status'] = 'needs_human_validation'
+    except Exception as exc:
+        outcome['report_status'] = 'failed'
+        outcome['report_error_type'] = type(exc).__name__
+    return outcome
+
+
+def extract_findings(result):
+    """Decode MCP text blocks; refuse errors and malformed evidence, never eval."""
+    if result.get('is_error'):
+        raise ValueError('MCP tool returned an error')
+    findings = []
+    required = {'target', 'scanner', 'category', 'description', 'evidence'}
+    for block in result.get('content', []):
+        value = json.loads(block)
+        items = value if isinstance(value, list) else [value]
+        for item in items:
+            if not isinstance(item, dict) or not required <= item.keys():
+                raise ValueError('Malformed scanner finding')
+            if any(not isinstance(item[key], str) for key in required):
+                raise ValueError('Finding fields must be strings')
+            findings.append(item)
+    return findings

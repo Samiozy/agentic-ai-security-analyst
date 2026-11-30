@@ -16,3 +16,32 @@ internet or publish it publicly. Jetstream2 is for the model, not the VM.
 
 Do **not** treat version matches as proof of a vulnerability. Consult original
 vendor advisories and document supported versus unsupported claims.
+
+## Colin's local FTP alternative
+
+This repository now includes a small real FTP teaching service using pyftpdlib.
+It binds only `127.0.0.1:2121`, exposes temporary synthetic data with read-only
+permissions, and intentionally permits anonymous login by default. It is a
+configuration lab, not Metasploitable and not proof of a software CVE. The three
+service scanners can all inspect this one endpoint. No Docker is required.
+
+From the repository root, in separate terminals:
+
+```bash
+.venv/bin/pip install -r labs/service_lab/requirements-lab.txt
+.venv/bin/python labs/service_lab/local_ftp.py
+```
+
+```bash
+.venv/bin/python cli.py --mode collect --domain service --target 127.0.0.1 --ports 2121 --ftp-port 2121
+```
+
+Type `APPROVE` at each of the three prompts yourself. Stop the server with Ctrl+C.
+Restart with `--deny-anonymous` and repeat collection to compare accepted and
+refused login. The run archive retains both datasets. No listing, download,
+upload, exploit, or password guessing is performed by the scanners.
+
+For a host-only VM, continue using its actual allowlisted address and port 21.
+Do not substitute the teaching lab for a specific required VM without agreement
+with your instructor/team. Automated fixture tests are validation, not your
+submitted interactive lab evidence.

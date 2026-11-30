@@ -13,3 +13,13 @@ speak about the OTHER partner's work. Edit this honestly to reflect actual work.
 
 **Partner A signature/date:** _____________________
 **Partner B signature/date:** _____________________
+
+## Colin development additions (pending personal review/signature)
+
+Requested by Colin and implemented with Codex assistance on `colin-dev`:
+service scanner preflight/error handling, loopback FTP teaching lab, service KB
+interpretation guidance, grounded post-tool agent reporting, per-run CLI archives,
+and regression tests. See `docs/colin_service_work.md` for exact scope and remaining
+interactive experiments. Samuel authored the base implementation; these changes
+extend it. This entry is not a signature and does not claim live model runs,
+completed report/video, or work performed by Rojan or Samuel after the baseline.
