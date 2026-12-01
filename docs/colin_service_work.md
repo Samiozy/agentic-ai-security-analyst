@@ -35,8 +35,10 @@ intentional here; the default medium severity is not a verified vulnerability.
 
 ## Interactive experiments still required
 
-No hosted/API configuration was available during implementation. Automated tests
-use mocked model responses and controlled local servers, not graded experiments.
+Local Ollama is now configured as the user-selected hosted fallback. A real
+1B Chain pilot is archived, and 14B experiments are being recorded separately.
+The paid API comparison is blocked because no API key is available. Automated
+tests use mocked models; those tests remain separate from real model results.
 
 1. Follow `labs/service_lab/README.md`. Type each approval yourself and save both
    anonymous-enabled and anonymous-denied runs. Choose one fixed dataset for the
@@ -77,3 +79,9 @@ Do not claim the synthetic lab represents a deployed vulnerable FTP product or
 that missing/closed ports are vulnerabilities. Keep raw results, human judgments,
 and model-generated text distinct. The contribution statement must include work
 by Samuel and Rojan; this file documents only Colin's additions, not their work.
+
+## Experiment helpers
+
+See `experiments/README.md` for measured stage runs, the human refusal demo,
+before/after retrieval, and the executed `notebooks/colin_service_evidence.ipynb`.
+The notebook displays saved evidence; it does not replay scans or approvals.

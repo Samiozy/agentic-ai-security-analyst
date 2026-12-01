@@ -1,0 +1,52 @@
+{
+  "rows": [
+    {
+      "backend": "HOSTED",
+      "model": "qwen2.5:14b",
+      "stage": "chain",
+      "status": "completed",
+      "elapsed_seconds": 369.434,
+      "usage": {
+        "prompt_tokens": 359,
+        "completion_tokens": 512,
+        "total_tokens": 871,
+        "finish_reason": "length"
+      },
+      "complete_response": false,
+      "accuracy": null,
+      "cost_usd": null,
+      "source": "results/reports/service_chain_hosted_experiment.json"
+    },
+    {
+      "backend": "HOSTED",
+      "model": "qwen2.5:14b",
+      "stage": "rag",
+      "status": "completed",
+      "elapsed_seconds": 669.558,
+      "usage": {
+        "prompt_tokens": 1531,
+        "completion_tokens": 512,
+        "total_tokens": 2043,
+        "finish_reason": "length"
+      },
+      "complete_response": false,
+      "accuracy": null,
+      "cost_usd": null,
+      "source": "results/reports/service_rag_hosted_experiment.json"
+    },
+    {
+      "backend": "HOSTED",
+      "stage": "agent",
+      "status": "pending"
+    },
+    {
+      "backend": "API",
+      "status": "not_run",
+      "reason": "User has no API key",
+      "accuracy": null,
+      "cost_usd": null
+    }
+  ],
+  "review_status": "pending_human_review",
+  "limits": "Single runs, not a benchmark. Agent timing includes human wait and uses only its newly collected finding. Local hardware cost is unmeasured. No paid comparison is available."
+}

@@ -43,12 +43,19 @@ entries with verified work and commit links.
   and its manifest. These synthetic localhost artifacts were reviewed and
   explicitly added to Git; model-claim verification remains pending. Anonymous login is intentional in this lab; the scanner severity is
   a default classification, not a verified vulnerability assessment.
-- Model endpoints and credentials were not configured during implementation;
-  no actual hosted/API comparison is claimed.
+- Local Ollama was configured at Colin's request. A real llama3.2:1b Chain
+  pilot and qwen2.5:14b Chain/RAG runs are saved, with timings, usage, and
+  truncation flags. Both 14B reports reached the 512-token cap and are incomplete.
+  The paid API comparison is blocked because Colin has no API key. No paid
+  output or comparison is claimed.
 - Controlled local fixtures and mocked model responses in tests are not final
   experiment results. The FTP teaching lab uses synthetic public data and does
   not establish a product CVE.
-- Report, recorded video, coverage measurements, and submission remain pending.
+- A service report draft and an executed artifact-viewing notebook are prepared.
+  The notebook loads saved outputs; it does not replay approvals. Before/after
+  retrieval shows 3/3 candidate matches in both versions, but personally verified
+  coverage remains pending. Final report, video, signature, and submission remain
+  pending.
 - Colin's changes were implemented with Codex assistance at his request. He must
   review, understand, and validate them before signing. This statement does not
   reassign authorship of Samuel's original code or claim work for Rojan.
