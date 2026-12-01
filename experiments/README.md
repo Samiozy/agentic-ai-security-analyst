@@ -35,3 +35,36 @@ Build the executed artifact-viewing notebook:
 The notebook loads saved results and identifies missing files as PENDING. It
 never silently approves actions or represents imported outputs as new scans.
 It is separate from Rojan's shared notebook to avoid overwriting his work.
+
+### Report quality and review exports
+
+New Chain and RAG prompts request one concise paragraph per observation. Reports
+retain raw model text and `finish_reason`; `complete_response` is false for a
+length cutoff, empty output, or missing finish metadata. A normal stop only proves
+that generation ended normally: a reviewer must still check coverage and truth.
+Agent reporting propagates incomplete status without losing the original tool result.
+No automatic retry runs another scan.
+
+Retrieval now requires two meaningful heading terms or a specific banner, robots,
+or Telnet heading match. Generic service words cannot create a match. This lexical
+filter reduces irrelevant candidates; it is not verified grounding or semantic search.
+
+Agent timing separates proposal generation, human approval wait, MCP round-trip,
+and report processing. Total time includes orchestration overhead. Chain/RAG expose
+model report time. Earlier archives lack these measurements and are not backfilled.
+
+Export a draft review worksheet, choosing a fresh output path each time:
+
+```sh
+python -m experiments.review_worksheet results/reports/service_rag_hosted_experiment.json results/reviews/rag_review.json
+```
+
+The JSON worksheet includes source hash, evidence, retrieved candidates, and draft
+paragraphs. Split compound passages into individual claims and fill in claim,
+citation, supported, gap, reviewer, and notes. Judgments start as null. Existing
+files are never overwritten. This helper supplements the team's evaluation work;
+it does not calculate verified coverage or sign off on claims.
+
+GitHub Actions runs tests on Python 3.11 and 3.12 and validates/builds the Docker
+lab on pushes to main/colin-dev and pull requests. It needs no model key and does
+not launch scans. Local checks do not constitute a successful hosted CI run.

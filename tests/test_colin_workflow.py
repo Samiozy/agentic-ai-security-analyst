@@ -43,7 +43,7 @@ def test_archive_does_not_overwrite(tmp_path):
 def setup_agent(monkeypatch, result, report_error=False):
     proposal = json.dumps({'tool':'grab_banner','args':{'host':'192.168.56.101','port':21}})
     model = Mock()
-    model.complete.side_effect = [(proposal, {}), RuntimeError('offline') if report_error else ('Evidence-grounded draft', {})]
+    model.complete.side_effect = [(proposal, {}), RuntimeError('offline') if report_error else ('Evidence-grounded draft', {'finish_reason':'stop'})]
     call = AsyncMock(return_value=result)
     monkeypatch.setattr('mcp_tools.client.call_tool', call)
     monkeypatch.setattr('guardrails.tool_authorization.mint_approval', Mock(return_value='test-token'))

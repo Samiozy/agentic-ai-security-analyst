@@ -43,7 +43,11 @@ def main():
             record['result'] = asyncio.run(run_agent_step(model, args.objective))
         else:
             record['result'] = (run_chain if args.stage == 'chain' else run_retrieval)(model, findings)
-        record['status'] = 'completed'
+        result=record['result']
+        analysis=result.get('analysis',result)
+        record['status'] = (result.get('status') if result.get('status') in {'rejected','failed'} else
+                            'failed' if result.get('report_status') == 'failed' else
+                            'incomplete' if analysis.get('complete_response') is False else 'completed')
     except Exception as exc:
         record['status'] = 'failed'
         record['error_type'] = type(exc).__name__

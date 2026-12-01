@@ -1,0 +1,81 @@
+{
+  "source": "results/reports/service_chain_hosted_experiment.json",
+  "source_sha256": "14b2c4b393102d887aa13f7abe3a417f9c21ef76e56ec44bdb817048bda58105",
+  "stage": "chain",
+  "complete_response": false,
+  "instructions": "Split compound claims before judging. Check each claim against the raw finding and cited KB section. Candidate sources are not verified citations. Null fields require human review.",
+  "findings": [],
+  "retrieved": [],
+  "rows": [
+    {
+      "id": 1,
+      "draft_passage": "### Analysis of Observations",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 2,
+      "draft_passage": "#### Observation 1:\n- **Target**: 127.0.0.1:2121\n- **Scanner**: port_scan\n- **Category**: open_tcp_port\n- **Description**: TCP port 2121 accepts connections\n- **Evidence**: TCP connect to 127.0.0.1:2121 succeeded\n- **Severity**: informational\n- **Source Type**: live\n- **Advisory**: null",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 3,
+      "draft_passage": "**Analysis**:\n- **Claim**: Port 2121 is open and accepting TCP connections.\n- **Evidence**: The scanner successfully established a TCP connection to the target.\n- **Severity**: This is informational, indicating that the port is open but does not necessarily imply a security risk on its own.",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 4,
+      "draft_passage": "#### Observation 2:\n- **Target**: 127.0.0.1:2121\n- **Scanner**: anonymous_ftp\n- **Category**: anonymous_ftp_enabled\n- **Description**: Anonymous login accepted\n- **Evidence**: 230 Login successful.\n- **Severity**: medium\n- **Source Type**: live\n- **Advisory**: null",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 5,
+      "draft_passage": "**Analysis**:\n- **Claim**: The FTP service on port 2121 allows anonymous logins.\n- **Evidence**: The scanner was able to successfully log in anonymously.\n- **Severity**: Medium severity, as anonymous access can be exploited to gain unauthorized access or perform malicious activities.\n- **Unknowns**: The nature and extent of the data available to an anonymous user is not specified.",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 6,
+      "draft_passage": "#### Observation 3:\n- **Target**: 127.0.0.1:2121\n- **Scanner**: banner_grab\n- **Category**: service_banner\n- **Description**: Unsolicited service greeting observed\n- **Evidence**: 220 Colin local FTP teaching lab (synthetic data)\n- **Severity**: informational\n- **Source Type**: live\n- **Advisory**: null",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 7,
+      "draft_passage": "**Analysis**:\n- **Claim**: The FTP service on port 2121 sends an unsolicited greeting banner.\n- **Evidence**: The banner includes the text \"220 Colin local FTP teaching lab (synthetic data)\".\n- **Severity**: Informational, indicating that the service is sending a banner but does not imply a security risk on its own.\n- **Unknowns**: The banner content does not provide specific details about the security posture or the",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    }
+  ]
+}

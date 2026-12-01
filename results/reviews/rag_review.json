@@ -1,0 +1,203 @@
+{
+  "source": "results/reports/service_rag_hosted_experiment.json",
+  "source_sha256": "113cd7be09913db424bab22722de669e9762ce9b03e3e634945c5c4d518933e0",
+  "stage": "rag",
+  "complete_response": false,
+  "instructions": "Split compound claims before judging. Check each claim against the raw finding and cited KB section. Candidate sources are not verified citations. Null fields require human review.",
+  "findings": [
+    {
+      "target": "127.0.0.1:2121",
+      "scanner": "port_scan",
+      "category": "open_tcp_port",
+      "description": "TCP port 2121 accepts connections",
+      "evidence": "TCP connect to 127.0.0.1:2121 succeeded",
+      "severity": "informational",
+      "source_type": "live",
+      "advisory": null
+    },
+    {
+      "target": "127.0.0.1:2121",
+      "scanner": "anonymous_ftp",
+      "category": "anonymous_ftp_enabled",
+      "description": "Anonymous login accepted",
+      "evidence": "230 Login successful.",
+      "severity": "medium",
+      "source_type": "live",
+      "advisory": null
+    },
+    {
+      "target": "127.0.0.1:2121",
+      "scanner": "banner_grab",
+      "category": "service_banner",
+      "description": "Unsolicited service greeting observed",
+      "evidence": "220 Colin local FTP teaching lab (synthetic data)",
+      "severity": "informational",
+      "source_type": "live",
+      "advisory": null
+    }
+  ],
+  "retrieved": [
+    {
+      "finding": {
+        "target": "127.0.0.1:2121",
+        "scanner": "port_scan",
+        "category": "open_tcp_port",
+        "description": "TCP port 2121 accepts connections",
+        "evidence": "TCP connect to 127.0.0.1:2121 succeeded",
+        "severity": "informational",
+        "source_type": "live",
+        "advisory": null
+      },
+      "candidates": [
+        {
+          "source": "scanner_guidance.md",
+          "title": "Open TCP port",
+          "text": "Open TCP port\nCategory: attack-surface inventory, not a confirmed vulnerability. Evidence: successful TCP connection to the approved IP:port. Severity: informational. Remediation: restrict unnecessary listening services with firewall rules. Reference: NIST SP 800-123."
+        },
+        {
+          "source": "service_security_kb.md",
+          "title": "Open TCP port: inventory, not a vulnerability",
+          "text": "Open TCP port: inventory, not a vulnerability\nA successful TCP connection establishes reachability for one allowlisted endpoint at the time of the scan. It does not establish a product, version, exploitable condition, or CVE. Review whether the service is needed and restrict unnecessary exposure. Classification: informational inventory; no automatic CWE or CVE mapping. Source: NIST SP 800-123, Guide to General Server Security, https://csrc.nist.gov/pubs/sp/800/123/final (checked 2026-11-30)."
+        },
+        {
+          "source": "cve_knowledge_base.md",
+          "title": "vsftpd 2.3.4",
+          "text": "vsftpd 2.3.4\nThe vsftpd 2.3.4 FTP server (commonly seen on port 21) shipped with a malicious backdoor introduced into the source distribution. Connecting with a username ending in \":)\" opens a command shell on TCP port 6200, granting remote command execution as root. Tracked as CVE-2011-2523. Severity: critical. Remediation: upgrade to a clean, vendor-verified vsftpd build and verify package checksums; never run software from unverified mirrors."
+        }
+      ],
+      "status": "needs_human_validation"
+    },
+    {
+      "finding": {
+        "target": "127.0.0.1:2121",
+        "scanner": "anonymous_ftp",
+        "category": "anonymous_ftp_enabled",
+        "description": "Anonymous login accepted",
+        "evidence": "230 Login successful.",
+        "severity": "medium",
+        "source_type": "live",
+        "advisory": null
+      },
+      "candidates": [
+        {
+          "source": "service_security_kb.md",
+          "title": "Anonymous FTP enabled: accepted authentication only",
+          "text": "Anonymous FTP enabled: accepted authentication only\nAn anonymous_ftp_enabled finding establishes that the server accepted the anonymous login. It does not establish readable sensitive files, write access, or a CVE: this scanner performs no directory listing or file transfer. Anonymous FTP can be intentional. Review the intended access policy and disable anonymous access when unnecessary; otherwise isolate public data and restrict permissions. RFC 2577 section 9 discusses anonymous FTP and restricting access. Source: https://www.rfc-editor.org/rfc/rfc2577 (checked 2026-11-30). Classification: configuration review; classify unintended access only after checking policy."
+        },
+        {
+          "source": "scanner_guidance.md",
+          "title": "Anonymous FTP enabled",
+          "text": "Anonymous FTP enabled\nCategory: CWE-284 / OWASP A05 security misconfiguration (context-dependent). Evidence: accepted FTP anonymous login. Severity: medium when unintended. Remediation: disable anonymous access or restrict it to explicitly public directories with read-only permission. Reference: OWASP Web Security Testing Guide; NIST SP 800-123."
+        },
+        {
+          "source": "service_security_kb.md",
+          "title": "Anonymous FTP denied and FTP unavailable: distinguish outcomes",
+          "text": "Anonymous FTP denied and FTP unavailable: distinguish outcomes\nanonymous_ftp_denied means the attempted anonymous login was refused; it is not proof that every other access path is secure. ftp_unavailable means the check could not complete, including network, greeting, or protocol errors. closed_or_filtered likewise reports an unsuccessful connection without distinguishing firewall filtering from service absence. These are project measurement definitions; keep them separate from vulnerabilities and do not invent advisory mappings."
+        }
+      ],
+      "status": "needs_human_validation"
+    },
+    {
+      "finding": {
+        "target": "127.0.0.1:2121",
+        "scanner": "banner_grab",
+        "category": "service_banner",
+        "description": "Unsolicited service greeting observed",
+        "evidence": "220 Colin local FTP teaching lab (synthetic data)",
+        "severity": "informational",
+        "source_type": "live",
+        "advisory": null
+      },
+      "candidates": [
+        {
+          "source": "service_security_kb.md",
+          "title": "Service banner: identity is unverified",
+          "text": "Service banner: identity is unverified\nA service_banner finding records an unsolicited greeting, which may be customized or misleading. Empty greetings and banner_unavailable results do not establish an absent service. Record the exact greeting; independently confirm installed software and configuration before consulting a vendor advisory. No CVE is established by a banner alone. This is a project evidence-handling rule, not a vulnerability advisory."
+        },
+        {
+          "source": "scanner_guidance.md",
+          "title": "Service banner",
+          "text": "Service banner\nCategory: service discovery / information disclosure only if unnecessary details are present. Evidence: server greeting. Severity: informational. Remediation: minimize unnecessary version disclosures; patch services based on verified vendor advisories. Reference: OWASP Web Security Testing Guide."
+        },
+        {
+          "source": "cve_knowledge_base.md",
+          "title": "Telnet service",
+          "text": "Telnet service\nA telnet service (port 23) transmits all data, including usernames and passwords, in cleartext with no encryption. Anyone able to observe the traffic can capture credentials, and telnet is frequently left enabled with default credentials on routers, switches, and IoT devices. Severity: high. Remediation: disable telnet entirely and replace it with SSH; if a serial-console fallback is required, isolate it on a dedicated management network."
+        }
+      ],
+      "status": "needs_human_validation"
+    }
+  ],
+  "rows": [
+    {
+      "id": 1,
+      "draft_passage": "### Analysis of Findings",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 2,
+      "draft_passage": "#### Finding 1: Open TCP Port (127.0.0.1:2121)\n- **Category**: Open TCP port\n- **Description**: TCP port 2121 accepts connections\n- **Evidence**: TCP connect to 127.0.0.1:2121 succeeded\n- **Severity**: Informational\n- **Advisory**: None",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 3,
+      "draft_passage": "**Citations**:\n- **scanner_guidance.md**: \"Open TCP port\" (Category: attack-surface inventory, not a confirmed vulnerability. Evidence: successful TCP connection to the approved IP:port. Severity: informational. Remediation: restrict unnecessary listening services with firewall rules. Reference: NIST SP 800-123.)\n- **service_security_kb.md**: \"Open TCP port: inventory, not a vulnerability\" (A successful TCP connection establishes reachability for one allowlisted endpoint at the time of the scan. It does not establish a product, version, exploitable condition, or CVE. Review whether the service is needed and restrict unnecessary exposure. Classification: informational inventory; no automatic CWE or CVE mapping. Source: NIST SP 800-123, Guide to General Server Security, https://csrc.nist.gov/pubs/sp/800/123/final (checked 2026-11-30).)",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 4,
+      "draft_passage": "**Gap**: No specific advisory or CVE is associated with the open port alone. The finding is informational and requires further investigation to determine if the service is necessary and if it should be restricted.",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 5,
+      "draft_passage": "---",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 6,
+      "draft_passage": "#### Finding 2: Anonymous FTP Enabled (127.0.0.1:2121)\n- **Category**: Anonymous FTP enabled\n- **Description**: Anonymous login accepted\n- **Evidence**: 230 Login successful.\n- **Severity**: Medium\n- **Advisory**: None",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 7,
+      "draft_passage": "**Citations**:\n- **service_security_kb.md**: \"Anonymous FTP enabled: accepted authentication only\" (An anonymous_ftp_enabled finding establishes that the server accepted the anonymous login. It does not establish readable sensitive files, write access, or a CVE: this scanner performs no directory listing or file transfer. Anonymous FTP can be intentional. Review the intended access policy and disable anonymous access when unnecessary; otherwise isolate public data and restrict permissions. RFC 2577 section 9 discusses anonymous FTP and restricting access. Source: https://www.rfc-editor.org/rfc",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    }
+  ]
+}

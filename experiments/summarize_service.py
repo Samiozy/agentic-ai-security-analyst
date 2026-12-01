@@ -16,7 +16,8 @@ def main():
         usage=result.get('usage',result.get('analysis',{}).get('usage',{}))
         rows.append({'backend':data['backend'],'model':data['model_id'],'stage':stage,
                      'status':data['status'],'elapsed_seconds':data['elapsed_seconds'],
-                     'usage':usage,'complete_response':usage.get('finish_reason')=='stop',
+                     'usage':usage,'complete_response':result.get('analysis',result).get('complete_response',usage.get('finish_reason')=='stop'),
+                     'timing':result.get('timing'),
                      'accuracy':None,'cost_usd':None,'source':str(path)})
     rows.append({'backend':'API','status':'not_run','reason':'User has no API key','accuracy':None,'cost_usd':None})
     save('metrics/service_execution_summary.json',{'rows':rows,'review_status':'pending_human_review',

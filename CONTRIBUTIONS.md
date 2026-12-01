@@ -73,3 +73,13 @@ by the assistant.
 **Rojan signature/date:** _____________________
 
 **Samuel signature/date:** _____________________
+
+### Colin: report and evaluation support follow-up
+
+Added concise reporting prompts and explicit incomplete-response flags; filtered
+weak retrieval matches; separated model proposal, human wait, MCP, and reporting
+timing; added a source-linked draft review worksheet exporter with blank human
+judgments; and configured GitHub Actions tests plus Docker validation/build.
+Implemented with Codex assistance. These code changes do not replace human claim
+review, the unavailable paid API comparison, personal reflection, signatures, or
+video evidence. Historical model results retain their original truncation status.
