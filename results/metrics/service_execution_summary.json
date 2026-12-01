@@ -36,8 +36,20 @@
     },
     {
       "backend": "HOSTED",
+      "model": "qwen2.5:14b",
       "stage": "agent",
-      "status": "pending"
+      "status": "completed",
+      "elapsed_seconds": 781.377,
+      "usage": {
+        "prompt_tokens": 520,
+        "completion_tokens": 512,
+        "total_tokens": 1032,
+        "finish_reason": "length"
+      },
+      "complete_response": false,
+      "accuracy": null,
+      "cost_usd": null,
+      "source": "results/reports/service_agent_hosted_experiment.json"
     },
     {
       "backend": "API",

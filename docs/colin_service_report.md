@@ -37,6 +37,9 @@ action-bound token. The agent generates a proposal; after approval, only the
 returned evidence enters the RAG reporting step. A generated report is not
 permission for another action. An out-of-scope scanner invocation was rejected
 before connecting; the saved refusal is in results/reports/service_scope_refusal.json.
+Colin also supplied DENY to the separate interactive banner-read demonstration;
+its saved outcome records rejected and scanner_called=false in
+results/reports/service_approval_demo.json.
 
 ## Knowledge base and evaluation limits
 
@@ -68,6 +71,13 @@ notes pending Colin's own verification. The RAG run took 669.558 seconds with 1,
 tokens. It also ended with finish reason length. It cited relevant KB sections
 and treated the open port as inventory, but did not finish all three findings.
 Neither bounded 14B output should be described as a complete final analyst report.
+The agent proposed grab_banner for 127.0.0.1:2121, paused for Colin's typed
+APPROVE, executed the MCP tool, and received the expected synthetic greeting.
+Its proposal used 46 completion tokens and finished normally. The grounded
+analysis used 512 completion tokens and was truncated. The generated text
+correctly treated the greeting as informational and rejected an irrelevant
+Telnet retrieval candidate. Total agent workflow time was 781.377 seconds,
+including the human approval wait; this is not inference-only latency.
 A follow-up experiment should request concise per-finding answers or increase
 the token budget, retaining these original failures for comparison.
 The machine reports an Intel Core Ultra 7 155U and approximately 23 GiB RAM;

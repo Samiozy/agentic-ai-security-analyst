@@ -44,8 +44,11 @@ entries with verified work and commit links.
   explicitly added to Git; model-claim verification remains pending. Anonymous login is intentional in this lab; the scanner severity is
   a default classification, not a verified vulnerability assessment.
 - Local Ollama was configured at Colin's request. A real llama3.2:1b Chain
-  pilot and qwen2.5:14b Chain/RAG runs are saved, with timings, usage, and
-  truncation flags. Both 14B reports reached the 512-token cap and are incomplete.
+  pilot and qwen2.5:14b Chain/RAG/Agent runs are saved, with timings, usage, and
+  truncation flags. All three 14B analysis reports reached the 512-token cap and
+  are incomplete. The agent proposal completed normally; Colin separately
+  approved its real MCP banner read. A separate DENY demonstration recorded
+  scanner_called=false.
   The paid API comparison is blocked because Colin has no API key. No paid
   output or comparison is claimed.
 - Controlled local fixtures and mocked model responses in tests are not final
