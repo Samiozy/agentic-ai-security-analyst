@@ -13,7 +13,17 @@ import secrets
 import tempfile
 import time
 
-DIR = Path(tempfile.gettempdir()) / f"course_lab_approvals_{os.getuid()}"
+def _approval_dir():
+    # The MCP stdio client does not inherit TMPDIR. On macOS that makes
+    # tempfile.gettempdir() differ between the runner and the server, so a
+    # token minted in the parent is invisible to the tool process.
+    if os.name == "nt":
+        base = Path(os.environ.get("TEMP") or os.environ.get("TMP") or tempfile.gettempdir())
+    else:
+        base = Path("/tmp")
+    return base / f"course_lab_approvals_{os.getuid()}"
+
+DIR = _approval_dir()
 
 def digest(tool, args):
     return hashlib.sha256(json.dumps({'tool':tool,'args':args},sort_keys=True,separators=(',',':')).encode()).hexdigest()

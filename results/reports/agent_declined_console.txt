@@ -1,0 +1,22 @@
+
+PROPOSED ACTION: {"tool": "check_security_headers", "args": {"url": "http://127.0.0.1:3000"}}
+Type APPROVE to execute this ONE action, anything else rejects it.
+Approval > Saved: /Users/samuelakinnusi/Documents/School/PhD_UC/Year2/IT7075C-Applied Artificial Intelligence for Cybersecurity/final_project/results/reports/agent_step.json
+{
+  "status": "rejected",
+  "proposal": {
+    "tool": "check_security_headers",
+    "args": {
+      "url": "http://127.0.0.1:3000"
+    },
+    "reason": "To inspect the HTTP security headers of the specified URL.",
+    "usage": {
+      "prompt_tokens": 140,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens": 45,
+      "total_tokens": 185
+    }
+  }
+}

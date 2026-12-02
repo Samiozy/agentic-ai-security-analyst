@@ -74,3 +74,20 @@ unintentionally advertise sensitive directories (admin panels, backups) to an at
 it precisely to find them. Detection: fetch `/robots.txt` and review disallowed paths. Remediation:
 do not rely on robots.txt for security; protect sensitive paths with authentication and remove
 references to them. Reference: OWASP Testing Guide – Review Webserver Metafiles.
+
+# Missing Referrer-Policy header
+OWASP A05:2021 – Security Misconfiguration. The Referrer-Policy response header controls how much
+of the source URL the browser sends in the Referer header on later requests. Detection: the HTTP
+response has no `referrer-policy` header. That absence is a missing browser-defense header. It
+does not by itself prove that a secret or a session identifier was leaked. Remediation: send an
+explicit policy such as `Referrer-Policy: strict-origin-when-cross-origin`. Reference: OWASP
+Secure Headers Project.
+
+# robots metadata is not a product CVE
+A `robots.txt` directive such as `Disallow: /ftp` is robots metadata. The directive is not
+automatically a vulnerability, and it does not identify the web server, the programming language,
+or a CVE. In particular, a Disallow line does not show Apache httpd 2.4.49 or CVE-2021-41773, and
+it does not show an outdated PHP version. Detection: HTTP 200 from `/robots.txt` with one or more
+directives. Remediation: do not treat the directive as proof that the named path is sensitive or
+reachable; protect real resources with authentication. Reference: OWASP Web Security Testing Guide,
+Review Webserver Metafiles.

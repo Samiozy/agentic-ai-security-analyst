@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/Users/samuelakinnusi/Documents/School/PhD_UC/Year2/IT7075C-Applied Artificial Intelligence for Cybersecurity/final_project/cli.py", line 88, in <module>
+    asyncio.run(main())
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_4/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_4/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_4/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/samuelakinnusi/Documents/School/PhD_UC/Year2/IT7075C-Applied Artificial Intelligence for Cybersecurity/final_project/cli.py", line 43, in main
+    result=await run_agent_step(get_model(args.model),args.objective)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/samuelakinnusi/Documents/School/PhD_UC/Year2/IT7075C-Applied Artificial Intelligence for Cybersecurity/final_project/agent/security_agent.py", line 38, in run_agent_step
+    proposal=propose_action(model,objective)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/samuelakinnusi/Documents/School/PhD_UC/Year2/IT7075C-Applied Artificial Intelligence for Cybersecurity/final_project/agent/security_agent.py", line 34, in propose_action
+    tool,args=validate_action(action)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/samuelakinnusi/Documents/School/PhD_UC/Year2/IT7075C-Applied Artificial Intelligence for Cybersecurity/final_project/agent/security_agent.py", line 26, in validate_action
+    check_url(args['url'])
+  File "/Users/samuelakinnusi/Documents/School/PhD_UC/Year2/IT7075C-Applied Artificial Intelligence for Cybersecurity/final_project/guardrails/scope.py", line 49, in check_url
+    host, port = check_target(parsed.hostname, port)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/samuelakinnusi/Documents/School/PhD_UC/Year2/IT7075C-Applied Artificial Intelligence for Cybersecurity/final_project/guardrails/scope.py", line 39, in check_target
+    raise ScopeError(f"DENIED: {addr}:{p} is not on the exact lab allowlist")
+guardrails.scope.ScopeError: DENIED: 8.8.8.8:80 is not on the exact lab allowlist
+out_of_scope_exit=1
