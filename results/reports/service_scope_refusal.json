@@ -1,0 +1,7 @@
+{
+  "target": "8.8.8.8:53",
+  "status": "refused",
+  "exception": "DENIED: 8.8.8.8:53 is not on the exact lab allowlist",
+  "network_action_attempted": false,
+  "method": "Real scanner entrypoint rejected by scope preflight before connecting"
+}

@@ -14,3 +14,8 @@ Validate these URLs and record retrieval date during final experiments.
 **Important:** the instructor-provided KB entries are starter material. For each
 vulnerability observed in your live lab, include a direct original advisory URL
 and confirm affected versions or conditions before making a vulnerability claim.
+
+## Colin's service additions (checked 2026-11-30)
+- NIST SP 800-123: https://csrc.nist.gov/pubs/sp/800/123/final — general server-security guidance, not evidence of a particular vulnerability.
+- RFC 2577, section 9: https://www.rfc-editor.org/rfc/rfc2577 — anonymous FTP considerations. Accepted login alone does not prove file exposure.
+- `knowledge_base/service_security_kb.md` separates source-backed guidance from project measurement rules. No new CVE claim is made by these additions.

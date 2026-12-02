@@ -1,0 +1,137 @@
+{
+  "baseline_commit": "a24b87c",
+  "total_findings": 3,
+  "before_candidate_matches": 3,
+  "after_candidate_matches": 3,
+  "verified_coverage_before": null,
+  "verified_coverage_after": null,
+  "note": "Candidate availability is not verified grounding. Complete reviewer fields before claiming coverage.",
+  "rows": [
+    {
+      "finding_id": 0,
+      "category": "open_tcp_port",
+      "before_candidates": [
+        {
+          "source": "scanner_guidance.md",
+          "title": "Open TCP port",
+          "text": "Open TCP port\nCategory: attack-surface inventory, not a confirmed vulnerability. Evidence: successful TCP connection to the approved IP:port. Severity: informational. Remediation: restrict unnecessary listening services with firewall rules. Reference: NIST SP 800-123."
+        },
+        {
+          "source": "cve_knowledge_base.md",
+          "title": "vsftpd 2.3.4",
+          "text": "vsftpd 2.3.4\nThe vsftpd 2.3.4 FTP server (commonly seen on port 21) shipped with a malicious backdoor introduced into the source distribution. Connecting with a username ending in \":)\" opens a command shell on TCP port 6200, granting remote command execution as root. Tracked as CVE-2011-2523. Severity: critical. Remediation: upgrade to a clean, vendor-verified vsftpd build and verify package checksums; never run software from unverified mirrors."
+        },
+        {
+          "source": "cve_knowledge_base.md",
+          "title": "OpenSSH 7.2p2",
+          "text": "OpenSSH 7.2p2\nOpenSSH versions before 7.7 (including the 7.2 series often seen on port 22) are affected by a username enumeration weakness, CVE-2018-15473. By measuring response timing differences to malformed authentication requests, an attacker can determine which usernames exist on the system, aiding password-guessing and spear-phishing. Severity: medium. Remediation: upgrade OpenSSH to 7.7 or later, enforce key-based authentication, and rate-limit authentication attempts with fail2ban."
+        }
+      ],
+      "after_candidates": [
+        {
+          "source": "scanner_guidance.md",
+          "title": "Open TCP port",
+          "text": "Open TCP port\nCategory: attack-surface inventory, not a confirmed vulnerability. Evidence: successful TCP connection to the approved IP:port. Severity: informational. Remediation: restrict unnecessary listening services with firewall rules. Reference: NIST SP 800-123."
+        },
+        {
+          "source": "service_security_kb.md",
+          "title": "Open TCP port: inventory, not a vulnerability",
+          "text": "Open TCP port: inventory, not a vulnerability\nA successful TCP connection establishes reachability for one allowlisted endpoint at the time of the scan. It does not establish a product, version, exploitable condition, or CVE. Review whether the service is needed and restrict unnecessary exposure. Classification: informational inventory; no automatic CWE or CVE mapping. Source: NIST SP 800-123, Guide to General Server Security, https://csrc.nist.gov/pubs/sp/800/123/final (checked 2026-11-30)."
+        },
+        {
+          "source": "cve_knowledge_base.md",
+          "title": "vsftpd 2.3.4",
+          "text": "vsftpd 2.3.4\nThe vsftpd 2.3.4 FTP server (commonly seen on port 21) shipped with a malicious backdoor introduced into the source distribution. Connecting with a username ending in \":)\" opens a command shell on TCP port 6200, granting remote command execution as root. Tracked as CVE-2011-2523. Severity: critical. Remediation: upgrade to a clean, vendor-verified vsftpd build and verify package checksums; never run software from unverified mirrors."
+        }
+      ],
+      "before_verified_grounded": null,
+      "after_verified_grounded": null,
+      "reviewer": null,
+      "review_note": "Pending personal source and evidence review"
+    },
+    {
+      "finding_id": 1,
+      "category": "anonymous_ftp_enabled",
+      "before_candidates": [
+        {
+          "source": "scanner_guidance.md",
+          "title": "Anonymous FTP enabled",
+          "text": "Anonymous FTP enabled\nCategory: CWE-284 / OWASP A05 security misconfiguration (context-dependent). Evidence: accepted FTP anonymous login. Severity: medium when unintended. Remediation: disable anonymous access or restrict it to explicitly public directories with read-only permission. Reference: OWASP Web Security Testing Guide; NIST SP 800-123."
+        },
+        {
+          "source": "cve_knowledge_base.md",
+          "title": "ProFTPD 1.3.5",
+          "text": "ProFTPD 1.3.5\nProFTPD 1.3.5 (port 21) with the mod_copy module enabled is vulnerable to CVE-2015-3306. The SITE CPFR and SITE CPTO commands can be used without authentication to copy files anywhere the daemon can write, enabling attackers to plant a web shell or read sensitive files. Severity: high. Remediation: upgrade ProFTPD, disable mod_copy unless required, and run the FTP daemon under a restricted account."
+        },
+        {
+          "source": "cve_knowledge_base.md",
+          "title": "vsftpd 2.3.4",
+          "text": "vsftpd 2.3.4\nThe vsftpd 2.3.4 FTP server (commonly seen on port 21) shipped with a malicious backdoor introduced into the source distribution. Connecting with a username ending in \":)\" opens a command shell on TCP port 6200, granting remote command execution as root. Tracked as CVE-2011-2523. Severity: critical. Remediation: upgrade to a clean, vendor-verified vsftpd build and verify package checksums; never run software from unverified mirrors."
+        }
+      ],
+      "after_candidates": [
+        {
+          "source": "service_security_kb.md",
+          "title": "Anonymous FTP enabled: accepted authentication only",
+          "text": "Anonymous FTP enabled: accepted authentication only\nAn anonymous_ftp_enabled finding establishes that the server accepted the anonymous login. It does not establish readable sensitive files, write access, or a CVE: this scanner performs no directory listing or file transfer. Anonymous FTP can be intentional. Review the intended access policy and disable anonymous access when unnecessary; otherwise isolate public data and restrict permissions. RFC 2577 section 9 discusses anonymous FTP and restricting access. Source: https://www.rfc-editor.org/rfc/rfc2577 (checked 2026-11-30). Classification: configuration review; classify unintended access only after checking policy."
+        },
+        {
+          "source": "scanner_guidance.md",
+          "title": "Anonymous FTP enabled",
+          "text": "Anonymous FTP enabled\nCategory: CWE-284 / OWASP A05 security misconfiguration (context-dependent). Evidence: accepted FTP anonymous login. Severity: medium when unintended. Remediation: disable anonymous access or restrict it to explicitly public directories with read-only permission. Reference: OWASP Web Security Testing Guide; NIST SP 800-123."
+        },
+        {
+          "source": "service_security_kb.md",
+          "title": "Anonymous FTP denied and FTP unavailable: distinguish outcomes",
+          "text": "Anonymous FTP denied and FTP unavailable: distinguish outcomes\nanonymous_ftp_denied means the attempted anonymous login was refused; it is not proof that every other access path is secure. ftp_unavailable means the check could not complete, including network, greeting, or protocol errors. closed_or_filtered likewise reports an unsuccessful connection without distinguishing firewall filtering from service absence. These are project measurement definitions; keep them separate from vulnerabilities and do not invent advisory mappings."
+        }
+      ],
+      "before_verified_grounded": null,
+      "after_verified_grounded": null,
+      "reviewer": null,
+      "review_note": "Pending personal source and evidence review"
+    },
+    {
+      "finding_id": 2,
+      "category": "service_banner",
+      "before_candidates": [
+        {
+          "source": "scanner_guidance.md",
+          "title": "Service banner",
+          "text": "Service banner\nCategory: service discovery / information disclosure only if unnecessary details are present. Evidence: server greeting. Severity: informational. Remediation: minimize unnecessary version disclosures; patch services based on verified vendor advisories. Reference: OWASP Web Security Testing Guide."
+        },
+        {
+          "source": "cve_knowledge_base.md",
+          "title": "Telnet service",
+          "text": "Telnet service\nA telnet service (port 23) transmits all data, including usernames and passwords, in cleartext with no encryption. Anyone able to observe the traffic can capture credentials, and telnet is frequently left enabled with default credentials on routers, switches, and IoT devices. Severity: high. Remediation: disable telnet entirely and replace it with SSH; if a serial-console fallback is required, isolate it on a dedicated management network."
+        },
+        {
+          "source": "web_security_kb.md",
+          "title": "Outdated PHP (end of life)",
+          "text": "Outdated PHP (end of life)\nOWASP A06:2021 \u2013 Vulnerable and Outdated Components. PHP 5.x reached end of life on 2018-12-31 and\nreceives no security patches; PHP 5.6 in particular has numerous known CVEs in the interpreter and\nbundled extensions. Running it exposes the application to publicly documented, unpatched flaws.\nDetection: `X-Powered-By: PHP/5.x` (or a 5.x banner). Remediation: upgrade to a supported PHP\nrelease (8.x), and subscribe to vulnerability feeds for all components. Reference: php.net\nsupported versions; OWASP A06."
+        }
+      ],
+      "after_candidates": [
+        {
+          "source": "service_security_kb.md",
+          "title": "Service banner: identity is unverified",
+          "text": "Service banner: identity is unverified\nA service_banner finding records an unsolicited greeting, which may be customized or misleading. Empty greetings and banner_unavailable results do not establish an absent service. Record the exact greeting; independently confirm installed software and configuration before consulting a vendor advisory. No CVE is established by a banner alone. This is a project evidence-handling rule, not a vulnerability advisory."
+        },
+        {
+          "source": "scanner_guidance.md",
+          "title": "Service banner",
+          "text": "Service banner\nCategory: service discovery / information disclosure only if unnecessary details are present. Evidence: server greeting. Severity: informational. Remediation: minimize unnecessary version disclosures; patch services based on verified vendor advisories. Reference: OWASP Web Security Testing Guide."
+        },
+        {
+          "source": "cve_knowledge_base.md",
+          "title": "Telnet service",
+          "text": "Telnet service\nA telnet service (port 23) transmits all data, including usernames and passwords, in cleartext with no encryption. Anyone able to observe the traffic can capture credentials, and telnet is frequently left enabled with default credentials on routers, switches, and IoT devices. Severity: high. Remediation: disable telnet entirely and replace it with SSH; if a serial-console fallback is required, isolate it on a dedicated management network."
+        }
+      ],
+      "before_verified_grounded": null,
+      "after_verified_grounded": null,
+      "reviewer": null,
+      "review_note": "Pending personal source and evidence review"
+    }
+  ]
+}

@@ -4,13 +4,14 @@ Search uses lexical overlap and returns citations with document headings. This i
 retrieval-augmented generation, not an embedding search; upgrade optional.
 """
 import json
+import time
 import re
-from collections import Counter
+from agent.reporting import completion, CONCISE
 from knowledge_base.loader import read_sections
 from agent.prompts import RAG_SYSTEM
 
 def tokens(text):
-    return set(re.findall(r'[a-z0-9][a-z0-9_.-]+',text.lower()))
+    return set(re.findall(r'[a-z0-9]+',text.lower())) - {'service','observed','the','a','an','is','of','on','and','or','to','in','for','with','was','scanner','finding','response'}
 
 def retrieve(query,top_k=3):
     terms=tokens(query)
@@ -19,7 +20,7 @@ def retrieve(query,top_k=3):
         heading=tokens(doc['title'])
         body=tokens(doc['text'])
         score=3*len(terms & heading)+len(terms & body)
-        if score:
+        if len(terms & heading) >= 2 or (terms & heading & {'banner', 'robots', 'telnet'}):
             scored.append((score,doc))
     return [doc for _,doc in sorted(scored,key=lambda p:-p[0])[:top_k]]
 
@@ -35,5 +36,6 @@ def grounding(findings):
 def run_retrieval(model,findings):
     evidence=grounding(findings)
     context=[{'finding':x['finding'],'documents':x['candidates']} for x in evidence]
-    report,usage=model.complete(RAG_SYSTEM,'Analyze and cite these documents; explicitly name gaps:\n'+json.dumps(context,indent=2))
-    return {'stage':'retrieval','report':report,'usage':usage,'retrieved':evidence}
+    started=time.perf_counter()
+    report,usage=model.complete(RAG_SYSTEM+CONCISE,'Analyze and cite these documents; explicitly name gaps:\n'+json.dumps(context,indent=2))
+    return {'stage':'retrieval','report':report,'usage':usage,'timing':{'report_seconds':time.perf_counter()-started},'retrieved':evidence,'findings':findings,**completion(report,usage)}

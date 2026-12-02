@@ -1,0 +1,23 @@
+{
+  "backend": "HOSTED",
+  "model_id": "qwen2.5:14b",
+  "stage": "chain",
+  "input_sha256": "fc1313f8aa4c12bd856c1d74aad539a74a79d1635af31fbfe39cdbc16ef0e958",
+  "python": "3.12.3",
+  "cost_usd": null,
+  "max_tokens": "512",
+  "data_destination": "local loopback Ollama",
+  "kb_sha256": {
+    "cve_knowledge_base.md": "446c024b0e5585394fcbbf301a72276f96fd65f28c0852f8f0a97d9ecc43bc64",
+    "scanner_guidance.md": "ceffc3b4d5f527a5319fd4285ed94312d8a26a75b720a1689f0cd4976683b25c",
+    "web_security_kb.md": "f4f0b15dbb0e4eb3e46e836b373fc2f5661501c42c0abd420e6cb15100bc29aa",
+    "README.md": "b87df7ce087e46b9220f315e307a1e0b1291db0acf50e2cca35dfc82df6fa008",
+    "service_security_kb.md": "b0f0927ba940411ff9aae23501224f03e732f7ff8261cad2b6d8af0bd4dea762"
+  },
+  "cost_note": "Billing or local resource costs require separate evidence.",
+  "claim_review": "pending_human_review",
+  "status": "failed",
+  "error_type": "HTTPError",
+  "elapsed_seconds": 0.028,
+  "timing_note": "Agent wall time includes human approval wait; not inference-only latency."
+}

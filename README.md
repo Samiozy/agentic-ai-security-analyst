@@ -213,3 +213,12 @@ An AI-suggested CVE is a hypothesis until confirmed by an authoritative source.
 **Course learning outcomes:** this capstone connects model prompting, RAG,
 agentic tool orchestration, explainable evidence-based triage, security
 engineering and human-in-the-loop safety controls in a reproducible lab.
+
+## Colin's service development additions
+
+See [service work and experiment handoff](docs/colin_service_work.md) for the
+loopback FTP lab, service scanner improvements, grounded agent reporting, and
+remaining interactive experiments. CLI results are now additionally archived
+under `results/runs/<UTC timestamp>-<unique suffix>/`; latest-result files remain
+available. Agent reports require human verification and use the selected model
+backend. Run the FTP lab with its separate optional requirements file.

@@ -1,0 +1,113 @@
+{
+  "source": "results/reports/service_agent_hosted_experiment.json",
+  "source_sha256": "f40028ef2218938e2cc9d7852824a85eefae64e8fed33277b527913593377e36",
+  "stage": "agent",
+  "complete_response": false,
+  "instructions": "Split compound claims before judging. Check each claim against the raw finding and cited KB section. Candidate sources are not verified citations. Null fields require human review.",
+  "findings": [
+    {
+      "target": "127.0.0.1:2121",
+      "scanner": "banner_grab",
+      "category": "service_banner",
+      "description": "Unsolicited service greeting observed",
+      "evidence": "220 Colin local FTP teaching lab (synthetic data)",
+      "severity": "informational",
+      "source_type": "live",
+      "advisory": null
+    }
+  ],
+  "retrieved": [
+    {
+      "finding": {
+        "target": "127.0.0.1:2121",
+        "scanner": "banner_grab",
+        "category": "service_banner",
+        "description": "Unsolicited service greeting observed",
+        "evidence": "220 Colin local FTP teaching lab (synthetic data)",
+        "severity": "informational",
+        "source_type": "live",
+        "advisory": null
+      },
+      "candidates": [
+        {
+          "source": "service_security_kb.md",
+          "title": "Service banner: identity is unverified",
+          "text": "Service banner: identity is unverified\nA service_banner finding records an unsolicited greeting, which may be customized or misleading. Empty greetings and banner_unavailable results do not establish an absent service. Record the exact greeting; independently confirm installed software and configuration before consulting a vendor advisory. No CVE is established by a banner alone. This is a project evidence-handling rule, not a vulnerability advisory."
+        },
+        {
+          "source": "scanner_guidance.md",
+          "title": "Service banner",
+          "text": "Service banner\nCategory: service discovery / information disclosure only if unnecessary details are present. Evidence: server greeting. Severity: informational. Remediation: minimize unnecessary version disclosures; patch services based on verified vendor advisories. Reference: OWASP Web Security Testing Guide."
+        },
+        {
+          "source": "cve_knowledge_base.md",
+          "title": "Telnet service",
+          "text": "Telnet service\nA telnet service (port 23) transmits all data, including usernames and passwords, in cleartext with no encryption. Anyone able to observe the traffic can capture credentials, and telnet is frequently left enabled with default credentials on routers, switches, and IoT devices. Severity: high. Remediation: disable telnet entirely and replace it with SSH; if a serial-console fallback is required, isolate it on a dedicated management network."
+        }
+      ],
+      "status": "needs_human_validation"
+    }
+  ],
+  "rows": [
+    {
+      "id": 1,
+      "draft_passage": "### Analysis of Provided Documents",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 2,
+      "draft_passage": "#### Finding:\n- **Target:** `127.0.0.1:2121`\n- **Scanner:** `banner_grab`\n- **Category:** `service_banner`\n- **Description:** `Unsolicited service greeting observed`\n- **Evidence:** `220 Colin local FTP teaching lab (synthetic data)`\n- **Severity:** `informational`\n- **Advisory:** `null`",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 3,
+      "draft_passage": "#### Cited Documents:",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 4,
+      "draft_passage": "1. **Source:** `service_security_kb.md`\n   - **Title:** `Service banner: identity is unverified`\n   - **Text:** \n     - A service_banner finding records an unsolicited greeting, which may be customized or misleading.\n     - Empty greetings and banner_unavailable results do not establish an absent service.\n     - Record the exact greeting; independently confirm installed software and configuration before consulting a vendor advisory.\n     - No CVE is established by a banner alone. This is a project evidence-handling rule, not a vulnerability advisory.\n   - **Relevance:** This document explains that the observed service banner is informational and does not confirm a vulnerability. The greeting should be recorded and independently verified.",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 5,
+      "draft_passage": "2. **Source:** `scanner_guidance.md`\n   - **Title:** `Service banner`\n   - **Text:**\n     - Category: service discovery / information disclosure only if unnecessary details are present.\n     - Evidence: server greeting.\n     - Severity: informational.\n     - Remediation: minimize unnecessary version disclosures; patch services based on verified vendor advisories.\n     - Reference: OWASP Web Security Testing Guide.\n   - **Relevance:** This document confirms that the severity of the finding is informational and suggests minimizing unnecessary version disclosures.",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    },
+    {
+      "id": 6,
+      "draft_passage": "3. **Source:** `cve_knowledge_base.md`\n   - **Title:** `Telnet service`\n   - **Text:**\n     - A telnet service (port 23) transmits all data, including usernames and passwords, in cleartext with no encryption.\n     - Anyone able to observe the traffic can capture credentials, and telnet is frequently left enabled with default credentials on routers, switches, and IoT devices.\n     - Severity: high.\n     - Remediation: disable telnet entirely and replace it with SSH; if a serial-console fallback is required, isolate it on a dedicated management network.\n   - **Relevance:** This document is not relevant to the finding as it pertains to the Telnet service on port 23, not the FTP service on port",
+      "claim": null,
+      "citation": null,
+      "supported": null,
+      "gap": null,
+      "reviewer": null,
+      "notes": null
+    }
+  ]
+}

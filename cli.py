@@ -17,6 +17,9 @@ from models.model_factory import get_model
 ROOT=Path(__file__).resolve().parent
 
 def save(name,data):
+    from agent.run_store import archive_run
+    archived = archive_run(ROOT, name, data)
+    print('Archived:', archived)
     output=ROOT/'results'/name
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(data,indent=2),encoding='utf-8')
@@ -36,12 +39,13 @@ async def main():
     p.add_argument('--model',choices=['HOSTED','API'],default='HOSTED')
     p.add_argument('--target',help='literal service host IP or full web URL')
     p.add_argument('--ports',default='21,22,80')
+    p.add_argument('--ftp-port',type=int,default=21,help='FTP control port for login and banner checks')
     p.add_argument('--objective',default='Inspect approved lab using a safe non-exploitative scanner')
     args=p.parse_args()
     load_env()
     if args.mode=='agent':
         result=await run_agent_step(get_model(args.model),args.objective)
-        save('reports/agent_step.json',result)
+        save(f'reports/{args.domain}_agent_{args.model.lower()}.json',result)
         print(json.dumps(result,indent=2));return
     if args.mode=='collect':
         if not args.target: p.error('--target required for collect')
@@ -53,11 +57,11 @@ async def main():
             for port in ports: check_target(args.target,port)
             if not require_approval(f'Scan {args.target} TCP ports {ports}'): return
             findings=scan_ports(args.target,ports)
-            if 21 in ports:
-                if require_approval(f'Check anonymous FTP on {args.target}:21'):
-                    findings+=check_anonymous_ftp(args.target,21)
-                if require_approval(f'Read FTP banner on {args.target}:21'):
-                    findings+=grab_banner(args.target,21)
+            if args.ftp_port in ports:
+                if require_approval(f'Check anonymous FTP on {args.target}:{args.ftp_port}'):
+                    findings+=check_anonymous_ftp(args.target,args.ftp_port)
+                if require_approval(f'Read FTP banner on {args.target}:{args.ftp_port}'):
+                    findings+=grab_banner(args.target,args.ftp_port)
             file='service_scans/live_findings.json'
         else:
             from scanners.web.security_headers import check_security_headers

@@ -21,13 +21,19 @@ class ChatModel:
         if not self.url.startswith(("http://127.0.0.1:","http://localhost:","https://")):
             raise ModelConfigurationError("Model endpoints must use HTTPS or local loopback")
     def complete(self, system, user):
-        payload=json.dumps({"model":self.model,"temperature":0,
-            "messages":[{"role":"system","content":system},{"role":"user","content":user}]}).encode()
+        body={"model":self.model,"temperature":0,
+            "messages":[{"role":"system","content":system},{"role":"user","content":user}]}
+        max_tokens=os.getenv(self.prefix+"_MAX_TOKENS")
+        if max_tokens:
+            body["max_tokens"]=int(max_tokens)
+        payload=json.dumps(body).encode()
         request=urllib.request.Request(self.url+"/chat/completions",data=payload,
             headers={"Content-Type":"application/json",**({"Authorization":"Bearer "+self.key} if self.key else {})})
-        with urllib.request.urlopen(request,timeout=180) as r:
+        with urllib.request.urlopen(request,timeout=float(os.getenv(self.prefix+"_TIMEOUT_SECONDS", "180"))) as r:
             result=json.load(r)
-        return result['choices'][0]['message']['content'],result.get('usage',{})
+        usage=dict(result.get('usage',{}))
+        usage['finish_reason']=result['choices'][0].get('finish_reason')
+        return result['choices'][0]['message']['content'],usage
 
 def get_model(name):
     if name not in ('HOSTED','API'):

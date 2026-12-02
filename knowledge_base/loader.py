@@ -4,7 +4,7 @@ ROOT=Path(__file__).resolve().parent
 
 def read_sections():
     docs=[]
-    for p in (ROOT/'cve_knowledge_base.md',ROOT/'web_security_kb.md',ROOT/'scanner_guidance.md'):
+    for p in (ROOT/'cve_knowledge_base.md',ROOT/'web_security_kb.md',ROOT/'scanner_guidance.md',ROOT/'service_security_kb.md'):
         if not p.exists(): continue
         text=p.read_text(encoding='utf-8')
         for raw in text.split('\n# '):
