@@ -5,6 +5,10 @@ from schemas.finding import Finding
 EXPECTED = ("content-security-policy","x-content-type-options","x-frame-options","referrer-policy")
 def check_security_headers(url: str) -> list[dict]:
     resp = safe_request(url)
+    if not 200 <= resp["status"] < 300:
+        return [Finding(url,"security_headers","headers_unverified",
+            "Header assessment inconclusive: non-success response",
+            f"HTTP {resp['status']}; application header policy not established").to_dict()]
     headers = {k.lower():v for k,v in resp["headers"].items()}
     results=[]
     for name in EXPECTED:
