@@ -83,3 +83,14 @@ judgments; and configured GitHub Actions tests plus Docker validation/build.
 Implemented with Codex assistance. These code changes do not replace human claim
 review, the unavailable paid API comparison, personal reflection, signatures, or
 video evidence. Historical model results retain their original truncation status.
+
+### Rojan: web validation and evaluation
+
+With AI coding assistance, added conservative web scanner response validation,
+three RFC-based KB sections, 11 regression cases (88 tests passed locally), and
+a before/after retrieval review exporter. Independently ran Juice Shop on loopback,
+collected four observations, and executed Chain, RAG and MCP Agent using local
+Qwen2.5:7b. The approved agent reproduced the two header omissions but generated
+an unsupported HSTS claim. Results and draft review: `results/rojan/`;
+methodology and comparison: `docs/rojan_web_work.md`. Personal confirmation of
+the assisted review and individual paid model experiment remain outstanding.

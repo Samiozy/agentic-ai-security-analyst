@@ -91,3 +91,26 @@ it does not show an outdated PHP version. Detection: HTTP 200 from `/robots.txt`
 directives. Remediation: do not treat the directive as proof that the named path is sensitive or
 reachable; protect real resources with authentication. Reference: OWASP Web Security Testing Guide,
 Review Webserver Metafiles.
+
+# Header assessment unverified on non-success HTTP response
+An HTTP error response can have a different policy from the application page.
+Detection: the header assessment records a non-2xx response. Do not equate
+missing headers on that response with a verified omission on the application.
+Repeat the approved check against the intended successful resource.
+Reference: RFC 9110, sections 15.3–15.6,
+https://www.rfc-editor.org/rfc/rfc9110.html#section-15
+
+# OPTIONS methods unverified on non-success HTTP response
+An unsuccessful OPTIONS request does not demonstrate which methods are usable.
+A 405 response can advertise methods in Allow, but this is still metadata,
+not evidence that a method was successfully invoked. Keep the status and Allow
+value as observations and do not issue unsafe methods to test them.
+Reference: RFC 9110, sections 9.3.7, 10.2.1 and 15.5.6,
+https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.7
+
+# Robots directives unverified on unsuccessful or non-text response
+A robots.txt request that returns an error or an HTML fallback does not
+establish a crawler directive. This scanner requires HTTP 200 and text/plain
+to classify directives. Do not infer resource exposure or a product CVE.
+Reference: RFC 9309, sections 2.2 and 2.3,
+https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2
