@@ -1,0 +1,42 @@
+[
+  {
+    "target": "http://127.0.0.1:3000",
+    "scanner": "security_headers",
+    "category": "missing_content_security_policy",
+    "description": "Missing HTTP response header: content-security-policy",
+    "evidence": "HTTP 200; content-security-policy absent",
+    "severity": "low",
+    "source_type": "live",
+    "advisory": null
+  },
+  {
+    "target": "http://127.0.0.1:3000",
+    "scanner": "security_headers",
+    "category": "missing_referrer_policy",
+    "description": "Missing HTTP response header: referrer-policy",
+    "evidence": "HTTP 200; referrer-policy absent",
+    "severity": "low",
+    "source_type": "live",
+    "advisory": null
+  },
+  {
+    "target": "http://127.0.0.1:3000",
+    "scanner": "http_methods",
+    "category": "advertised_http_methods",
+    "description": "Server response to OPTIONS (not a proof methods are usable)",
+    "evidence": "HTTP 204; Allow: (not advertised)",
+    "severity": "informational",
+    "source_type": "live",
+    "advisory": null
+  },
+  {
+    "target": "http://127.0.0.1:3000/robots.txt",
+    "scanner": "robots_txt",
+    "category": "robots_metadata",
+    "description": "Robots directives discovered; not automatically a vulnerability",
+    "evidence": "HTTP 200; directives=['Disallow: /ftp']",
+    "severity": "informational",
+    "source_type": "live",
+    "advisory": null
+  }
+]
